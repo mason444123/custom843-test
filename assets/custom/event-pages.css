@@ -140,7 +140,10 @@ body.ticket-open { overflow:hidden; }
 /* Generated city artwork for December cards and event pages. */
 .ev-card__visual--december,.ev-hero__poster--type{isolation:isolate;background-color:#160c0b;background-position:center;background-size:cover;overflow:hidden}
 .ev-card__visual--december::before,.ev-hero__poster--type::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,5,5,.68),rgba(8,5,5,.05) 38%,rgba(8,5,5,.18) 60%,rgba(8,5,5,.88))}
-.ev-card__visual--spb,.ev-hero__poster--spb{background-image:url('city-spb-dec2026.webp?v=20261125cities')}
+.ev-card__visual--spb,.ev-hero__poster--spb{min-height:0;padding:0;background:#0b0a0a;display:block;align-self:start}
+.ev-card__visual--spb img,.ev-hero__poster--spb img{display:block;width:100%;height:auto;object-fit:contain}
+.ev-card__visual--spb::before,.ev-hero__poster--spb::before{display:none}
+.ev-card:has(.ev-card__visual--spb){align-items:start}
 .ev-card__visual--moscow,.ev-hero__poster--moscow{background-image:url('city-moscow-dec2026.webp?v=20261125cities')}
 .ev-card__visual--newyear,.ev-hero__poster--newyear{background-image:url('city-kazan-dec2026.webp?v=20261125cities')}
 .ev-type-label{color:#fff1e7;text-shadow:0 2px 14px #000,0 1px 3px #000;line-height:1.4}.ev-type-title{text-shadow:0 4px 25px rgba(0,0,0,.85),0 1px 4px #000}
