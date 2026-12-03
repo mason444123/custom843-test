@@ -144,6 +144,9 @@ body.ticket-open { overflow:hidden; }
 .ev-card__visual--spb img,.ev-hero__poster--spb img{display:block;width:100%;height:auto;object-fit:contain}
 .ev-card__visual--spb::before,.ev-hero__poster--spb::before{display:none}
 .ev-card:has(.ev-card__visual--spb){align-items:start}
+.ev-hero__poster--ganvest-moscow{min-height:0;padding:0;background:#0b0a0a;display:block;align-self:start}
+.ev-hero__poster--ganvest-moscow img{display:block;width:100%;height:auto;object-fit:contain}
+.ev-hero__poster--ganvest-moscow::before{display:none}
 .ev-hero__poster--lizer{min-height:0;padding:0;background:#0b0a0a;display:block;align-self:start}
 .ev-hero__poster--lizer img{display:block;width:100%;height:auto;object-fit:contain}
 .ev-hero__poster--lizer::before{display:none}
