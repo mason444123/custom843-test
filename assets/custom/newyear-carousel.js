@@ -11,8 +11,15 @@
   const live = story.querySelector('.ny-story__a11y');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  let settleTimer;
+  let scrollFrame = 0;
+  let restoreTimer;
   let drag = null;
+
+  function restoreSnap() {
+    clearTimeout(restoreTimer);
+    rail.removeEventListener('scrollend', restoreSnap);
+    rail.classList.remove('is-dragging');
+  }
 
   function preload(index) {
     [index - 1, index, index + 1].forEach(i => {
@@ -46,8 +53,10 @@
   next.addEventListener('click', () => go(current + 1));
   dots.forEach((dot, i) => dot.addEventListener('click', () => go(i)));
   rail.addEventListener('scroll', () => {
-    clearTimeout(settleTimer);
-    settleTimer = setTimeout(() => update(nearest()), 110);
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      update(nearest());
+    });
   }, { passive:true });
   rail.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -58,7 +67,8 @@
   // Native touch scrolling preserves vertical page scrolling; mouse gets drag-to-scroll.
   rail.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    drag = { x:event.clientX, left:rail.scrollLeft, start:current };
+    restoreSnap();
+    drag = { x:event.clientX, left:rail.scrollLeft };
     rail.setPointerCapture(event.pointerId);
     rail.classList.add('is-dragging');
   });
@@ -67,11 +77,17 @@
   });
   function endDrag(event) {
     if (!drag || event.pointerType !== 'mouse') return;
-    const distance = event.clientX - drag.x;
-    const target = Math.abs(distance) > 40 ? drag.start + (distance < 0 ? 1 : -1) : drag.start;
+    const target = nearest();
     drag = null;
-    rail.classList.remove('is-dragging');
-    go(target);
+    // Keep snap disabled until the controlled smooth motion has finished.
+    if (reduceMotion.matches || Math.abs(rail.scrollLeft - (slides[target].offsetLeft - slides[0].offsetLeft)) < 1) {
+      go(target);
+      restoreSnap();
+    } else {
+      rail.addEventListener('scrollend', restoreSnap, { once:true });
+      restoreTimer = setTimeout(restoreSnap, 1000);
+      go(target);
+    }
   }
   rail.addEventListener('pointerup', endDrag);
   rail.addEventListener('pointercancel', endDrag);
