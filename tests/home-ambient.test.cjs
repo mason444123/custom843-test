@@ -25,9 +25,10 @@ test('ambient setup uses a restrained nonblocking dots preset', () => {
   };
   vm.runInNewContext(source, context);
   assert.ok(options, 'Winterfall initialized');
-  assert.ok(options.particleCount > 0 && options.particleCount <= 55, 'low particle count');
-  assert.ok(options.maxSize <= 3, 'small particles');
-  assert.ok(options.speed > 0 && options.speed < 1, 'gentle speed');
+  assert.ok(options.particleCount >= 100 && options.particleCount <= 140, 'visible but bounded particle count');
+  assert.ok(options.maxSize >= 4 && options.maxSize <= 5, 'visible particles');
+  assert.ok(options.speed >= 0.9 && options.speed <= 1.3, 'visible gentle motion');
+  assert.ok(Number(canvas.style.opacity) >= 0.9, 'stronger contrast');
   assert.equal(options.interactive, false);
   assert.equal(options.burst, false);
   assert.equal(options.controls, false);

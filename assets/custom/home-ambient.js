@@ -5,12 +5,12 @@
 
   window.Winterfall.create({
     preset: 'gentle',
-    particleCount: 48,
-    speed: 0.55,
-    minSize: 1,
-    maxSize: 2.4,
-    color: '#ffe1d8',
-    wind: 0.06,
+    particleCount: 120,
+    speed: 1,
+    minSize: 1.8,
+    maxSize: 4.5,
+    color: '#fff2e8',
+    wind: 0.1,
     gusts: false,
     interactive: false,
     burst: false,
@@ -22,7 +22,7 @@
     customDesigns: {
       dot: function (ctx, arm) {
         ctx.moveTo(0, 0);
-        ctx.lineTo(0, arm * 0.015);
+        ctx.lineTo(0, arm * 0.16);
       }
     }
   });
@@ -30,6 +30,6 @@
   const canvas = document.querySelector('.snowfall-canvas');
   if (canvas) {
     canvas.classList.add('home-ambient');
-    canvas.style.opacity = '0.72';
+    canvas.style.opacity = '0.95';
   }
 }());
