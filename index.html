@@ -40,7 +40,7 @@
     /* Большой знак Custom убран с видео: бренд остаётся компактно по центру верхней навигации. */
     #overlay-logo,#logo-negative { display:none!important; }
 
-    .curtain { position:fixed; top:0; width:50vw; height:100vh; height:100svh; background:#000; z-index:9998; transition:transform 2.4s cubic-bezier(.83,0,.17,1); }
+    .curtain { position:fixed; top:0; width:50vw; height:100vh; height:100svh; background:#000; z-index:10004; pointer-events:none; transition:transform 2.4s cubic-bezier(.83,0,.17,1); }
     .curtain.left { left:0; transform:translateX(0); }
     .curtain.right { right:0; transform:translateX(0); }
     body.video-started .curtain.left { transform:translateX(-100%); }
