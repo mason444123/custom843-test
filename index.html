@@ -95,15 +95,24 @@
     .ticket-float::before { inset:0 auto 0 0; width:4px; background:#e30b08; transform:none; box-shadow:0 0 24px rgba(227,11,8,.64); }
     .ticket-float::after { content:''; position:absolute; z-index:2; top:50%; right:20px; width:38px; height:38px; border:1px solid rgba(255,105,89,.58); background-color:rgba(227,11,8,.12); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'%3E%3Cpath d='M12 19h13M20 14l5 5-5 5' fill='none' stroke='%23fff4ee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position:center; background-repeat:no-repeat; transform:translateY(-50%); transition:background-color .24s ease,border-color .24s ease,transform .34s cubic-bezier(.16,1,.3,1); }
     .ticket-float>* { align-self:flex-start; text-align:left; }
-    .ticket-float .ticket-float__sheen { position:absolute; z-index:0; inset:0; width:100%; height:100%; pointer-events:none; opacity:1; transform:none; background:linear-gradient(110deg,transparent 0%,rgba(227,11,8,.08) 19%,rgba(255,96,65,.4) 39%,rgba(255,220,196,.34) 50%,rgba(227,11,8,.18) 61%,transparent 80%); background-size:220% 100%; animation:ticket-inner-shimmer 3.2s linear infinite; }
+    /* Shiny CTA-inspired border and fine texture; animation remains visible on touch devices. */
+    @property --ticket-angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+    .ticket-float { isolation:isolate; border:1px solid transparent; background:linear-gradient(#110b0b,#110b0b) padding-box,conic-gradient(from var(--ticket-angle),#711310 0deg,#ed4031 16deg,#fff1e9 23deg,#f74837 30deg,#711310 48deg,#4d0b0b 180deg,#711310 360deg) border-box; animation:ticket-border-orbit 4.5s linear infinite; }
+    .ticket-float:hover,.ticket-float:focus-visible { background:linear-gradient(#1b0c0b,#1b0c0b) padding-box,conic-gradient(from var(--ticket-angle),#711310 0deg,#ed4031 16deg,#fff1e9 23deg,#f74837 30deg,#711310 48deg,#4d0b0b 180deg,#711310 360deg) border-box; border-color:transparent; }
+    .ticket-float .ticket-float__sheen { position:absolute; z-index:0; inset:0; width:100%; height:100%; pointer-events:none; opacity:1; transform:none; overflow:hidden; background:radial-gradient(ellipse at 15% 50%,rgba(190,22,17,.16),transparent 58%); }
+    .ticket-float__sheen::before { content:''; position:absolute; inset:0; background-image:radial-gradient(rgba(255,215,203,.7) .65px,transparent .8px); background-size:5px 5px; opacity:.34; mask-image:linear-gradient(105deg,transparent 0%,#000 38%,transparent 75%); -webkit-mask-image:linear-gradient(105deg,transparent 0%,#000 38%,transparent 75%); animation:ticket-dots-drift 4.5s ease-in-out infinite alternate; }
+    .ticket-float__sheen::after { content:''; position:absolute; inset:-120%; background:conic-gradient(from 25deg,transparent 0deg,rgba(230,31,20,.14) 25deg,transparent 65deg,transparent 360deg); animation:ticket-inner-rotate 6s linear infinite; }
     .show-ticket-float .ticket-float .ticket-float__sheen { transform:none; }
-    @keyframes ticket-inner-shimmer { from{background-position:100% 0} to{background-position:0 0} }
+    @keyframes ticket-border-orbit { to { --ticket-angle:360deg; } }
+    @keyframes ticket-inner-rotate { to { transform:rotate(360deg); } }
+    @keyframes ticket-dots-drift { from { transform:translateX(-22%); } to { transform:translateX(22%); } }
+    @media (prefers-reduced-motion:reduce) { .ticket-float,.ticket-float__sheen::before,.ticket-float__sheen::after { animation:none!important; } }
     .ticket-float__eyebrow { color:#ff6959; font-size:10px; font-weight:900; letter-spacing:.13em; }
     .ticket-float__label { color:#fff4ee; font-family:Didot,"Bodoni MT",Georgia,serif; font-size:clamp(25px,3vw,34px); font-weight:400; letter-spacing:-.06em; line-height:.9; text-shadow:none; white-space:nowrap; }
     .show-ticket-float .ticket-float { opacity:1; pointer-events:auto; transform:translate(-50%,0) scale(1); clip-path:inset(0 0 0 0); }
     .show-ticket-float .ticket-float::before { animation:ticket-rail-pulse 2.8s ease-in-out .45s infinite; }
     .show-ticket-float .ticket-float.is-docked { opacity:0; pointer-events:none; transform:translate(-50%,32px) scale(.94); clip-path:inset(0 100% 0 0); }
-    .ticket-float:hover,.ticket-float:focus-visible { background:linear-gradient(115deg,rgba(227,11,8,.34),transparent 52%),rgba(18,10,10,.96); border-color:#ff6959; box-shadow:0 22px 62px rgba(0,0,0,.56),0 0 0 1px rgba(255,105,89,.14); color:#fff; outline:none; transform:translate(-50%,-4px) scale(1.012); }
+    .ticket-float:hover,.ticket-float:focus-visible { background:linear-gradient(#1b0c0b,#1b0c0b) padding-box,conic-gradient(from var(--ticket-angle),#711310 0deg,#ed4031 16deg,#fff1e9 23deg,#f74837 30deg,#711310 48deg,#4d0b0b 180deg,#711310 360deg) border-box; border-color:transparent; box-shadow:0 22px 62px rgba(0,0,0,.56),0 0 0 1px rgba(255,105,89,.14); color:#fff; outline:none; transform:translate(-50%,-4px) scale(1.012); }
     .ticket-float:hover::after,.ticket-float:focus-visible::after { border-color:#ff6959; background-color:#e30b08; transform:translate(4px,-50%); }
     .ticket-float:focus-visible { outline:2px solid #fff4ee; outline-offset:4px; }
     .ticket-float:active { transform:translate(-50%,-1px) scale(.985); }
