@@ -95,8 +95,11 @@
     .ticket-float::before { inset:0 auto 0 0; width:4px; background:#e30b08; transform:none; box-shadow:0 0 24px rgba(227,11,8,.64); }
     .ticket-float::after { content:''; position:absolute; z-index:2; top:50%; right:20px; width:38px; height:38px; border:1px solid rgba(255,105,89,.58); background-color:rgba(227,11,8,.12); background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 38 38'%3E%3Cpath d='M12 19h13M20 14l5 5-5 5' fill='none' stroke='%23fff4ee' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-position:center; background-repeat:no-repeat; transform:translateY(-50%); transition:background-color .24s ease,border-color .24s ease,transform .34s cubic-bezier(.16,1,.3,1); }
     .ticket-float>* { align-self:flex-start; text-align:left; }
+    .ticket-float .ticket-float__sheen { position:absolute; z-index:0; inset:0; width:100%; pointer-events:none; opacity:1; transform:none; background:linear-gradient(110deg,transparent 30%,rgba(255,235,225,.12) 48%,transparent 62%); background-size:240% 100%; animation:ticket-inner-shimmer 4.8s ease-in-out infinite; }
+    .show-ticket-float .ticket-float .ticket-float__sheen { transform:none; }
+    @keyframes ticket-inner-shimmer { 0%,15%{background-position:150% 0} 70%,100%{background-position:-80% 0} }
     .ticket-float__eyebrow { color:#ff6959; font-size:10px; font-weight:900; letter-spacing:.13em; }
-    .ticket-float__label { color:#fff4ee; font-family:Didot,"Bodoni MT",Georgia,serif; font-size:clamp(30px,3.4vw,40px); font-weight:400; letter-spacing:-.06em; line-height:.82; text-shadow:none; }
+    .ticket-float__label { color:#fff4ee; font-family:Didot,"Bodoni MT",Georgia,serif; font-size:clamp(25px,3vw,34px); font-weight:400; letter-spacing:-.06em; line-height:.9; text-shadow:none; white-space:nowrap; }
     .show-ticket-float .ticket-float { opacity:1; pointer-events:auto; transform:translate(-50%,0) scale(1); clip-path:inset(0 0 0 0); }
     .show-ticket-float .ticket-float::before { animation:ticket-rail-pulse 2.8s ease-in-out .45s infinite; }
     .show-ticket-float .ticket-float.is-docked { opacity:0; pointer-events:none; transform:translate(-50%,32px) scale(.94); clip-path:inset(0 100% 0 0); }
@@ -105,7 +108,7 @@
     .ticket-float:focus-visible { outline:2px solid #fff4ee; outline-offset:4px; }
     .ticket-float:active { transform:translate(-50%,-1px) scale(.985); }
     @keyframes ticket-rail-pulse { 0%,100%{opacity:.72;box-shadow:0 0 16px rgba(227,11,8,.36)} 50%{opacity:1;box-shadow:0 0 30px rgba(227,11,8,.74)} }
-    @media (max-width:520px) { .ticket-float { width:calc(100vw - 28px); padding:15px 64px 16px 19px; }.ticket-float__label { font-size:31px; }.ticket-float::after { right:15px; } }
+    @media (max-width:520px) { .ticket-float { width:calc(100vw - 28px); padding:15px 64px 16px 19px; }.ticket-float__label { font-size:clamp(22px,6.6vw,29px); }.ticket-float::after { right:15px; } }
 
     /* Билетный виджет Voroh открывается поверх сайта, а не уводит посетителя на чужую страницу. */
 .ticket-modal { position:fixed; z-index:20000; inset:0; display:grid; place-items:center; padding:18px; background:rgba(7,5,5,.76); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); opacity:0; visibility:hidden; pointer-events:none; transition:opacity .42s ease,backdrop-filter .42s ease,visibility 0s linear .42s; }
@@ -378,7 +381,7 @@
     <button class="hero-scroll-cue" id="heroScrollCue" type="button" aria-label="Перейти к ближайшим событиям"></button>
     <a class="hero-event-link" id="heroEventLink" href="#upcoming">Ближайшие события</a>
   </main>
-    <a class="ticket-float" href="#upcoming" aria-label="Посмотреть ближайшие события"><span class="ticket-float__eyebrow">Кастом · Афиша</span><span class="ticket-float__label">Смотреть события</span></a>
+    <a class="ticket-float" href="./kazan.html#tickets" aria-label="Купить билеты на 31 декабря в Казани"><span class="ticket-float__sheen" aria-hidden="true"></span><span class="ticket-float__eyebrow">Кастом · Казань 31.12</span><span class="ticket-float__label">КУПИТЬ БИЛЕТЫ</span></a>
 
   <span id="august-event" aria-hidden="true"></span><span id="program" aria-hidden="true"></span>
   <section class="upcoming" id="upcoming" aria-labelledby="upcoming-title">
